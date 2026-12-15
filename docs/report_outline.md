@@ -16,16 +16,15 @@
 - **Focus Product Economics**: `unit_price = $120.00`, `unit_cost = $70.00`, `salvage_value = $20.00`.
 
 ## 3. SQL Analysis & Findings (`analysis.sql` / `run_sql.py`)
-- **Product Performance (Q1–Q2)**: Total chain revenue across all 9 products is `$4,749,819.00` (`68,036` units). `Winter Parka Jacket` is #1 with `11,442` units, `$1,373,040.00` revenue, and `$572,100.00` gross profit.
-- **Store Performance (Q3)**: `Northgate Flagship` (Chicago) leads at `$1,100,542.00`, followed by `Midtown Plaza` (New York) at `$982,024.00`; `Metro Galleria` (Atlanta) is smallest at `$528,459.00`.
-- **Quarterly Seasonality (Q4, Q8)**: Chain demand peaks in Q1 and Q4 (e.g., Dec 2025 reaches `3,952` units / `$281,317.00`), while Q3 is lowest (`7,105` units in 2024 Q3; `7,482` in 2025 Q3).
-- **Focus Product Demand Range (Q6–Q7)**: Across 24 months, `Winter Parka Jacket` monthly demand ranges from `190` units (Sep 2025) to `837` units (Dec 2025), averaging `476.80` units/month (`$57,210.00`/month).
+- **Product Performance (`Q1`–`Q2`)**: Total chain revenue across all 9 products is `$4,749,819.00` (`68,036` units). `Winter Parka Jacket` is #1 with `11,442` units, `$1,373,040.00` revenue, and `$50.00` unit margin.
+- **Store Performance (`Q3`)**: `Northgate Flagship` (Chicago) leads at `$1,100,542.00`, followed by `Midtown Plaza` (New York) at `$982,024.00`; `Metro Galleria` (Atlanta) is smallest at `$528,459.00`.
+- **Quarterly Seasonality (`Q4`)**: Chain demand peaks in Q1 and Q4, while Q3 is lowest (`7,105` units in 2024 Q3; `7,482` in 2025 Q3).
+- **Focus Product Demand Range (`Q5`–`Q6`)**: Across 24 months, `Winter Parka Jacket` monthly demand ranges from `190` units (Sep 2025) to `837` units (Dec 2025), averaging `476.80` units/month.
 
 ## 4. OLAP Findings (`olap.py`)
 - **Slice (`year = 2024`)**: `Winter Apparel` leads 2024 revenue (`$1,028,862.00`), ahead of `Outdoor & Sports` (`$771,586.00`) and `Home & Electronics` (`$526,810.00`).
 - **Dice (`region IN {'North', 'East'} AND quarter IN {Q1, Q4}`)**: Isolates cold-weather demand in northern/eastern markets, confirming `North` Q4 `Winter Apparel` (`4,430` units) is the strongest sub-cube segment.
 - **Roll-up (`Month -> Quarter -> Year`)**: Shows annual growth from `33,309` units (`$2,327,258.00`) in 2024 to `34,727` units (`$2,422,561.00`) in 2025.
-- **Drill-down (`2025 -> Q4 -> Dec -> Store`)**: Pinpoints December 2025 (`837` units) as the peak month for `Winter Parka Jacket`, led by `Northgate Flagship` (`206` units) and `Midtown Plaza` (`175` units).
 - **Pivot (`Product × Quarter`)**: Clearly contrasts counter-seasonal items: `Winter Parka Jacket` (`4,084` in Q1, `4,052` in Q4 vs `1,206` in Q3) versus `Portable Cooling Fan` (`3,018` in Q3 vs `899` in Q1).
 
 ## 5. Decision Model (`decision.py`)

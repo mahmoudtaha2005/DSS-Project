@@ -1,13 +1,8 @@
-==============================================================================
+========================================================================
 FINAL DSS MANAGEMENT RECOMMENDATION
-==============================================================================
-Focus Product:          Winter Parka Jacket
-Recommended Order Qty:  490 units (Medium Order)
-Expected Profit (EMV):  $15,166.67
-Payoff Range (Min/Max): $-3,500.00 to $24,500.00
-Worst-Case Regret:      $14,000.00
-Critical Ratio:         50.00% (Margin $50.00 / (Margin + Overstock Loss $50.00))
+========================================================================
+Focus Product:         Winter Parka Jacket
+Recommended Order Qty: 490 units (Medium Order)
+Expected Profit (EMV): $15,166.67 (Range: $-3,500.00 to $24,500.00)
 
-Justification:
-Based on 24 months of historical chain-wide sales in the database, monthly demand for Winter Parka Jacket spans Low (210 units, 33.3% of months), Medium (490 units, 33.3%), and High (710 units, 33.3%). Ordering 490 units (Medium Order) maximizes Expected Monetary Value at $15,166.67.
-Furthermore, 490 units is also the Minimax Regret choice (maximum regret $14,000.00), meaning it protects the chain against severe lost-sales opportunity cost in peak months while limiting overstock exposure compared to ordering 710 units.
+Justification: Across 24 historical months, demand splits evenly across Low (210), Medium (490), and High (710) regimes (~33.3% each). Ordering 490 units maximizes expected profit at $15,166.67. Both EMV and Minimax Regret agree on 490 units, limiting worst-case regret to $14,000.00.

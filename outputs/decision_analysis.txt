@@ -1,99 +1,59 @@
-==============================================================================
-DECISION ANALYSIS: PAYOFF MATRIX & MODEL PARAMETERS
-==============================================================================
-Focus Product: Winter Parka Jacket (Winter Apparel)
-Economics:     Unit Price = $120.00 | Unit Cost = $70.00 | Salvage Value = $20.00
-Historical 24-Month Demand (sorted): [190, 191, 192, 193, 193, 202, 213, 216, 400, 409, 432, 475, 496, 504, 505, 529, 685, 702, 724, 750, 781, 807, 816, 837]
-Percentiles (25th / 50th / 75th): 210.25 -> 210 | 485.50 -> 490 | 707.50 -> 710
-State Classification Cutoffs: Low < 350.0, Medium [350.0, 600.0), High >= 600.0
-Empirical Probabilities: Low (8/24 = 0.3333), Medium (8/24 = 0.3333), High (8/24 = 0.3333) [Sum = 1.0000]
+========================================================================
+DECISION ANALYSIS: PAYOFF MATRIX
+========================================================================
+Focus Product: Winter Parka Jacket | Price=$120.00, Cost=$70.00, Salvage=$20.00
+Percentiles (25th/50th/75th): [210.2, 485.5, 707.5] -> Q & D = [210, 490, 710]
+Empirical Probabilities (24 months): [0.3333, 0.3333, 0.3333] (Sum = 1.00)
 
-PAYOFF MATRIX (Net Profit in $):
-+-----------------------+--------------------+--------------------+---------------------+
-| Alternative (Order Q) | Low D=210 (P=0.33) | Med D=490 (P=0.33) | High D=710 (P=0.33) |
-+-----------------------+--------------------+--------------------+---------------------+
-| Low Order (Q=210)     |          10,500.00 |          10,500.00 |           10,500.00 |
-| Medium Order (Q=490)  |          -3,500.00 |          24,500.00 |           24,500.00 |
-| High Order (Q=710)    |         -14,500.00 |          13,500.00 |           35,500.00 |
-+-----------------------+--------------------+--------------------+---------------------+
++----------------------+--------------------+--------------------+---------------------+
+| Alternative (Q)      | Low D=210 (P=0.33) | Med D=490 (P=0.33) | High D=710 (P=0.33) |
++----------------------+--------------------+--------------------+---------------------+
+| Low Order (Q=210)    |          10,500.00 |          10,500.00 |           10,500.00 |
+| Medium Order (Q=490) |          -3,500.00 |          24,500.00 |           24,500.00 |
+| High Order (Q=710)   |         -14,500.00 |          13,500.00 |           35,500.00 |
++----------------------+--------------------+--------------------+---------------------+
 
 WORKED CELL EXAMPLE (Medium Order Q=490, Low Demand D=210):
-  1. Units sold      = min(Q, D) = min(490, 210) = 210 units
-  2. Leftover units  = max(Q - D, 0) = max(490 - 210, 0) = 280 units
-  3. Sales revenue   = 210 * $120.00 = $25,200.00
-  4. Purchase cost   = 490 * $70.00 = $34,300.00
-  5. Salvage income  = 280 * $20.00 = $5,600.00
-  6. Net Payoff      = $25,200.00 - $34,300.00 + $5,600.00 = $-3,500.00
+  Sold = min(490, 210) = 210 units -> Revenue = 210 * $120.00 = $25,200.00
+  Cost = 490 * $70.00 = $34,300.00 | Leftover = 280 * $20.00 = $5,600.00
+  Net Payoff = $25,200.00 - $34,300.00 + $5,600.00 = $-3,500.00
 
-==============================================================================
-DECISION CRITERIA ANALYSIS (INTERMEDIATE STEPS)
-==============================================================================
+========================================================================
+DECISION CRITERIA (INTERMEDIATE STEPS & COMPARISON)
+========================================================================
+1) Maximin Row Mins:    [(210, 10500.0), (490, -3500.0), (710, -14500.0)] -> Pick Q=210
+2) Maximax Row Maxs:    [(210, 10500.0), (490, 24500.0), (710, 35500.0)] -> Pick Q=710
+3) Minimax Regret Matrix (Best per state = [10500.0, 24500.0, 35500.0]):
++----------------------+-----------+-----------+------------+------------+
+| Alternative (Q)      | Low D=210 | Med D=490 | High D=710 | Max Regret |
++----------------------+-----------+-----------+------------+------------+
+| Low Order (Q=210)    |      0.00 | 14,000.00 |  25,000.00 |  25,000.00 |
+| Medium Order (Q=490) | 14,000.00 |      0.00 |  11,000.00 |  14,000.00 |
+| High Order (Q=710)   | 25,000.00 | 11,000.00 |       0.00 |  25,000.00 |
++----------------------+-----------+-----------+------------+------------+
+   -> Smallest Max Regret: Q=490 ($14,000.00)
+4) EMV Expected Values: [(210, 10500.0), (490, 15166.67), (710, 11500.0)] -> Pick Q=490
 
-1) MAXIMIN CRITERION (Row Minimums -> Pick Maximum):
-   Low Order    (Q=210): Row Min = $10,500.00  <-- BEST
-   Medium Order (Q=490): Row Min = $-3,500.00
-   High Order   (Q=710): Row Min = $-14,500.00
+CRITERIA SUMMARY:
++----------------+------------------------------------+--------------+---------+------------+
+| Criterion      | Mindset                            | Recommended  | Order Q | Metric ($) |
++----------------+------------------------------------+--------------+---------+------------+
+| Maximin        | Pessimistic (max worst payoff)     | Low Order    |     210 |  10,500.00 |
+| Maximax        | Optimistic (max best payoff)       | High Order   |     710 |  35,500.00 |
+| Minimax Regret | Regret-averse (min max regret)     | Medium Order |     490 |  14,000.00 |
+| EMV            | Risk-neutral (max expected profit) | Medium Order |     490 |  15,166.67 |
++----------------+------------------------------------+--------------+---------+------------+
 
-2) MAXIMAX CRITERION (Row Maximums -> Pick Maximum):
-   Low Order    (Q=210): Row Max = $10,500.00
-   Medium Order (Q=490): Row Max = $24,500.00
-   High Order   (Q=710): Row Max = $35,500.00  <-- BEST
+WHY THEY DIFFER:
+- Selling 1 unit earns +$50.00; 1 unsold unit loses -$50.00 after salvage.
+- Maximin (Q=210) protects the worst-case floor ($10,500.00); Maximax (Q=710) chases best upside ($35,500.00).
+- Minimax Regret (Q=490) caps opportunity loss at $14,000.00; EMV (Q=490) maximizes expected profit ($15,166.67).
 
-3) MINIMAX REGRET CRITERION:
-   Best Payoff per State: Low=$10,500.00, Med=$24,500.00, High=$35,500.00
-   Regret Matrix (Best in State - Cell Payoff):
-+-----------------------+-----------+-----------+------------+------------+
-| Alternative (Order Q) | Low D=210 | Med D=490 | High D=710 | Max Regret |
-+-----------------------+-----------+-----------+------------+------------+
-| Low Order (Q=210)     |      0.00 | 14,000.00 |  25,000.00 |  25,000.00 |
-| Medium Order (Q=490)  | 14,000.00 |      0.00 |  11,000.00 |  14,000.00 |
-| High Order (Q=710)    | 25,000.00 | 11,000.00 |       0.00 |  25,000.00 |
-+-----------------------+-----------+-----------+------------+------------+
-   --> Smallest Max Regret: Medium Order (Q=490) with Max Regret = $14,000.00
-
-4) EXPECTED MONETARY VALUE (EMV = Sum of P(state) * Payoff):
-   Low Order    (Q=210): (0.333 * 10,500.00) + (0.333 * 10,500.00) + (0.333 * 10,500.00) = $10,500.00
-   Medium Order (Q=490): (0.333 * -3,500.00) + (0.333 * 24,500.00) + (0.333 * 24,500.00) = $15,166.67  <-- BEST
-   High Order   (Q=710): (0.333 * -14,500.00) + (0.333 * 13,500.00) + (0.333 * 35,500.00) = $11,500.00
-
-CRITERIA COMPARISON SUMMARY:
-+----------------+-------------------------------------------------+-----------------+-----------+------------------+
-| Criterion      | Decision Mindset                                | Recommended Alt | Order Qty | Metric Value ($) |
-+----------------+-------------------------------------------------+-----------------+-----------+------------------+
-| Maximin        | Pessimistic (maximize worst-case payoff)        | Low Order       |       210 |        10,500.00 |
-| Maximax        | Optimistic (maximize best-case payoff)          | High Order      |       710 |        35,500.00 |
-| Minimax Regret | Regret-averse (minimize worst opportunity loss) | Medium Order    |       490 |        14,000.00 |
-| EMV            | Risk-neutral (maximize expected profit)         | Medium Order    |       490 |        15,166.67 |
-+----------------+-------------------------------------------------+-----------------+-----------+------------------+
-
-WHY THE CRITERIA AGREE OR DIFFER:
-- Unit economics: selling 1 unit earns +$50.00 margin, while
-  1 unsold unit loses -$50.00 after salvage ($20.00).
-- Maximin chooses Low Order (Q=210) because it is
-  strictly pessimistic: it protects the worst-case floor ($10,500.00)
-  if Low demand occurs, avoiding any overstock loss.
-- Maximax chooses High Order (Q=710) because it is
-  purely optimistic: it chases the highest possible profit ($35,500.00)
-  assuming High demand occurs, ignoring downside risk.
-- Minimax Regret chooses Medium Order (Q=490) because it
-  balances stockout regret (missed profit) against overstock regret (unsold units),
-  capping maximum regret at $14,000.00.
-- EMV chooses Medium Order (Q=490) using empirical demand
-  probabilities (33.3%, 33.3%, 33.3%), yielding
-  the highest expected profit ($15,166.67).
-- Consensus: Both EMV and Minimax Regret agree on Q=490 units,
-  making it both profit-maximizing in expectation and robust against regret.
-
-==============================================================================
+========================================================================
 FINAL DSS MANAGEMENT RECOMMENDATION
-==============================================================================
-Focus Product:          Winter Parka Jacket
-Recommended Order Qty:  490 units (Medium Order)
-Expected Profit (EMV):  $15,166.67
-Payoff Range (Min/Max): $-3,500.00 to $24,500.00
-Worst-Case Regret:      $14,000.00
-Critical Ratio:         50.00% (Margin $50.00 / (Margin + Overstock Loss $50.00))
+========================================================================
+Focus Product:         Winter Parka Jacket
+Recommended Order Qty: 490 units (Medium Order)
+Expected Profit (EMV): $15,166.67 (Range: $-3,500.00 to $24,500.00)
 
-Justification:
-Based on 24 months of historical chain-wide sales in the database, monthly demand for Winter Parka Jacket spans Low (210 units, 33.3% of months), Medium (490 units, 33.3%), and High (710 units, 33.3%). Ordering 490 units (Medium Order) maximizes Expected Monetary Value at $15,166.67.
-Furthermore, 490 units is also the Minimax Regret choice (maximum regret $14,000.00), meaning it protects the chain against severe lost-sales opportunity cost in peak months while limiting overstock exposure compared to ordering 710 units.
+Justification: Across 24 historical months, demand splits evenly across Low (210), Medium (490), and High (710) regimes (~33.3% each). Ordering 490 units maximizes expected profit at $15,166.67. Both EMV and Minimax Regret agree on 490 units, limiting worst-case regret to $14,000.00.

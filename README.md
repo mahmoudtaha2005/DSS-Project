@@ -10,9 +10,9 @@ A Decision Support Systems (DSS) mini-project built with **Python 3** (standard 
 dss_project/
 ├── schema.sql                  # Star-schema DDL (products, stores, dates, sales + indexes)
 ├── generate_data.py            # Creates dss_inventory.db with fixed seed (RANDOM_SEED = 42)
-├── analysis.sql                # 8 documented SQL business queries
+├── analysis.sql                # 6 core SQL business queries
 ├── run_sql.py                  # Executes analysis.sql, prints ASCII tables, saves outputs/
-├── olap.py                     # 5 OLAP operations (Slice, Dice, Roll-up, Drill-down, Pivot)
+├── olap.py                     # 4 OLAP operations (Slice, Dice, Roll-up, Pivot)
 ├── decision.py                 # Payoff matrix + Maximin, Maximax, Minimax Regret, EMV (plain lists/loops)
 ├── main.py                     # Interactive CLI menu + What-If analysis + --run-all mode
 ├── README.md                   # Setup, run instructions, data source & assumptions
@@ -55,8 +55,8 @@ py main.py
 ```
 
 ### Individual Scripts (optional)
-- `py run_sql.py` — runs all 8 SQL queries in `analysis.sql` and saves `outputs/sql_analysis.txt` + `outputs/sql_q1.csv`..`sql_q8.csv`.
-- `py olap.py` — runs all 5 OLAP operations and saves `outputs/olap_analysis.txt` + `outputs/olap_pivot_product_quarter.csv`.
+- `py run_sql.py` — runs all 6 SQL queries in `analysis.sql` and saves `outputs/sql_analysis.txt` + `outputs/sql_q1.csv`..`sql_q6.csv`.
+- `py olap.py` — runs all 4 OLAP operations and saves `outputs/olap_analysis.txt` + `outputs/olap_pivot_product_quarter.csv`.
 - `py decision.py` — runs the decision model and saves `outputs/decision_analysis.txt`, `outputs/final_recommendation.txt`, `outputs/payoff_matrix.csv`, and `outputs/regret_matrix.csv`.
 
 ---

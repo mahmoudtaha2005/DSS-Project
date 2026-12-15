@@ -1,4 +1,4 @@
-Alternative (Order Q),Low D=210,Med D=490,High D=710,Max Regret
+Alternative (Q),Low D=210,Med D=490,High D=710,Max Regret
 Low Order (Q=210),0.0,14000.0,25000.0,25000.0
 Medium Order (Q=490),14000.0,0.0,11000.0,14000.0
 High Order (Q=710),25000.0,11000.0,0.0,25000.0

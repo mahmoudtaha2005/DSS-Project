@@ -1,20 +1,18 @@
-==============================================================================
+========================================================================
 OLAP MULTIDIMENSIONAL ANALYSIS REPORT
-==============================================================================
-[1] OLAP SLICE (Fixed Dimension: Year = 2024)
-    Explanation: Slicing fixes one dimension value (year = 2024) to view
-    a 2D cross-section of category performance without 2025 data.
-+--------------------+---------------+-------------+---------------+
-| category           | sales_records | total_units | total_revenue |
-+--------------------+---------------+-------------+---------------+
-| Winter Apparel     |           216 |      14,074 |  1,028,862.00 |
-| Outdoor & Sports   |           216 |       9,123 |    771,586.00 |
-| Home & Electronics |           216 |      10,112 |    526,810.00 |
-+--------------------+---------------+-------------+---------------+
+========================================================================
+[1] OLAP SLICE (Fixed: Year = 2024)
+    Fixes one dimension (year = 2024) to view category performance for that year.
++--------------------+-------------+---------------+
+| category           | total_units | total_revenue |
++--------------------+-------------+---------------+
+| Winter Apparel     |      14,074 |  1,028,862.00 |
+| Outdoor & Sports   |       9,123 |    771,586.00 |
+| Home & Electronics |      10,112 |    526,810.00 |
++--------------------+-------------+---------------+
 
-[2] OLAP DICE (Sub-cube: Region in {'North', 'East'} AND Quarter in {Q1, Q4})
-    Explanation: Dicing restricts multiple dimensions simultaneously to
-    isolate cold-weather quarters (Q1 & Q4) in Northern and Eastern markets.
+[2] OLAP DICE (Region in {'North', 'East'} AND Quarter in {Q1, Q4})
+    Selects a sub-cube across two dimensions to isolate cold-season Northern/Eastern sales.
 +--------+---------+--------------------+-------------+---------------+
 | region | quarter | category           | total_units | total_revenue |
 +--------+---------+--------------------+-------------+---------------+
@@ -33,24 +31,11 @@ OLAP MULTIDIMENSIONAL ANALYSIS REPORT
 +--------+---------+--------------------+-------------+---------------+
 
 [3] OLAP ROLL-UP (Time Hierarchy: Month -> Quarter -> Year)
-    Explanation: Rolling up aggregates detailed monthly facts into
-    quarterly subtotals and then annual totals.
-    -- Level 1 (Base): Monthly Totals (showing all 24 months) --
+    Aggregates monthly facts up to quarterly and annual totals (via GROUP BY levels).
+    -- Level 1 (Monthly, 2025 shown) --
 +------+---------+-------+-------------+---------------+
 | year | quarter | month | total_units | total_revenue |
 +------+---------+-------+-------------+---------------+
-| 2024 | Q1      |     1 |       3,395 |    247,733.00 |
-| 2024 | Q1      |     2 |       3,101 |    226,900.00 |
-| 2024 | Q1      |     3 |       2,691 |    191,981.00 |
-| 2024 | Q2      |     4 |       2,526 |    178,961.00 |
-| 2024 | Q2      |     5 |       2,478 |    174,705.00 |
-| 2024 | Q2      |     6 |       2,280 |    147,522.00 |
-| 2024 | Q3      |     7 |       2,354 |    150,903.00 |
-| 2024 | Q3      |     8 |       2,382 |    150,092.00 |
-| 2024 | Q3      |     9 |       2,369 |    155,406.00 |
-| 2024 | Q4      |    10 |       2,813 |    201,154.00 |
-| 2024 | Q4      |    11 |       3,265 |    239,351.00 |
-| 2024 | Q4      |    12 |       3,655 |    262,550.00 |
 | 2025 | Q1      |     1 |       3,453 |    254,323.00 |
 | 2025 | Q1      |     2 |       3,273 |    238,554.00 |
 | 2025 | Q1      |     3 |       2,744 |    196,123.00 |
@@ -64,7 +49,7 @@ OLAP MULTIDIMENSIONAL ANALYSIS REPORT
 | 2025 | Q4      |    11 |       3,360 |    242,445.00 |
 | 2025 | Q4      |    12 |       3,952 |    281,317.00 |
 +------+---------+-------+-------------+---------------+
-    -- Level 2 (Roll-up): Quarterly Totals --
+    -- Level 2 (Quarterly Roll-up) --
 +------+---------+-------------+---------------+
 | year | quarter | total_units | total_revenue |
 +------+---------+-------------+---------------+
@@ -77,7 +62,7 @@ OLAP MULTIDIMENSIONAL ANALYSIS REPORT
 | 2025 | Q3      |       7,482 |    479,488.00 |
 | 2025 | Q4      |      10,266 |    736,038.00 |
 +------+---------+-------------+---------------+
-    -- Level 3 (Top Roll-up): Annual Totals --
+    -- Level 3 (Annual Roll-up) --
 +------+-------------+---------------+
 | year | total_units | total_revenue |
 +------+-------------+---------------+
@@ -85,48 +70,8 @@ OLAP MULTIDIMENSIONAL ANALYSIS REPORT
 | 2025 |      34,727 |  2,422,561.00 |
 +------+-------------+---------------+
 
-[4] OLAP DRILL-DOWN (Focus Product 2025: Year -> Quarter -> Month -> Store)
-    Explanation: Drilling down navigates from a yearly total into finer
-    operational detail to see where peak Winter Parka demand happens.
-    -- Step A - Year Summary (2025 Winter Parka Jacket): --
-+------+-------------+---------------+
-| year | parka_units | parka_revenue |
-+------+-------------+---------------+
-| 2025 |       5,807 |    696,840.00 |
-+------+-------------+---------------+
-    -- Step B - Drill Down to Quarters (2025 Q1..Q4): --
-+------+---------+-------------+---------------+
-| year | quarter | parka_units | parka_revenue |
-+------+---------+-------------+---------------+
-| 2025 | Q1      |       2,071 |    248,520.00 |
-| 2025 | Q2      |       1,066 |    127,920.00 |
-| 2025 | Q3      |         619 |     74,280.00 |
-| 2025 | Q4      |       2,051 |    246,120.00 |
-+------+---------+-------------+---------------+
-    -- Step C - Drill Down into Q4 Months (Oct..Dec 2025): --
-+------------+-------+--------+-------------+---------------+
-| date       | month | season | parka_units | parka_revenue |
-+------------+-------+--------+-------------+---------------+
-| 2025-10-01 |    10 | Fall   |         529 |     63,480.00 |
-| 2025-11-01 |    11 | Fall   |         685 |     82,200.00 |
-| 2025-12-01 |    12 | Winter |         837 |    100,440.00 |
-+------------+-------+--------+-------------+---------------+
-    -- Step D - Drill Down into December 2025 by Store: --
-+--------------------+--------+-----------------+-------------------+
-| store_name         | region | dec_parka_units | dec_parka_revenue |
-+--------------------+--------+-----------------+-------------------+
-| Northgate Flagship | North  |             206 |         24,720.00 |
-| Midtown Plaza      | East   |             175 |         21,000.00 |
-| Lakeside Mall      | North  |             159 |         19,080.00 |
-| Harbor View        | East   |             122 |         14,640.00 |
-| Sunbelt Center     | South  |             103 |         12,360.00 |
-| Metro Galleria     | South  |              72 |          8,640.00 |
-+--------------------+--------+-----------------+-------------------+
-
-[5] OLAP PIVOT (Product x Quarter Units Sold Matrix)
-    Explanation: Pivoting rotates Quarter values into separate columns so
-    seasonal peaks (e.g., Winter Parka in Q1/Q4 vs Cooling Fan in Q2/Q3)
-    can be compared side by side.
+[4] OLAP PIVOT (Product x Quarter Units Sold)
+    Rotates quarters into columns to compare winter vs. summer seasonal peaks side by side.
 +------------------------+-------+-------+-------+-------+--------+
 | product_name           | Q1    | Q2    | Q3    | Q4    | Total  |
 +------------------------+-------+-------+-------+-------+--------+

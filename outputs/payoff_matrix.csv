@@ -1,4 +1,4 @@
-Alternative (Order Q),Low D=210 (P=0.33),Med D=490 (P=0.33),High D=710 (P=0.33)
+Alternative (Q),Low D=210 (P=0.33),Med D=490 (P=0.33),High D=710 (P=0.33)
 Low Order (Q=210),10500.0,10500.0,10500.0
 Medium Order (Q=490),-3500.0,24500.0,24500.0
 High Order (Q=710),-14500.0,13500.0,35500.0

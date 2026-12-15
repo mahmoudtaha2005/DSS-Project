@@ -1,10 +1,10 @@
-product_id,product_name,category,total_units,total_revenue,gross_profit,avg_units_per_store_month
-1,Winter Parka Jacket,Winter Apparel,11442,1373040.0,572100.0,79.5
-5,Trail Running Shoes,Outdoor & Sports,7361,699295.0,368050.0,51.1
-4,Insulated Hiking Boots,Outdoor & Sports,5487,603570.0,301785.0,38.1
-7,Smart Space Heater,Home & Electronics,5531,470135.0,248895.0,38.4
-2,Thermal Fleece Hoodie,Winter Apparel,7917,459186.0,237510.0,55.0
-8,Portable Cooling Fan,Home & Electronics,7366,331470.0,184150.0,51.2
-6,Camping Hydration Pack,Outdoor & Sports,5884,282432.0,152984.0,40.9
-9,LED Desk Lamp,Home & Electronics,7621,266735.0,152420.0,52.9
-3,Wool Knit Scarf,Winter Apparel,9427,263956.0,150832.0,65.5
+product_id,product_name,category,unit_margin,total_units,total_revenue,avg_units_per_store_month
+1,Winter Parka Jacket,Winter Apparel,50.0,11442,1373040.0,79.5
+5,Trail Running Shoes,Outdoor & Sports,50.0,7361,699295.0,51.1
+4,Insulated Hiking Boots,Outdoor & Sports,55.0,5487,603570.0,38.1
+7,Smart Space Heater,Home & Electronics,45.0,5531,470135.0,38.4
+2,Thermal Fleece Hoodie,Winter Apparel,30.0,7917,459186.0,55.0
+8,Portable Cooling Fan,Home & Electronics,25.0,7366,331470.0,51.2
+6,Camping Hydration Pack,Outdoor & Sports,26.0,5884,282432.0,40.9
+9,LED Desk Lamp,Home & Electronics,20.0,7621,266735.0,52.9
+3,Wool Knit Scarf,Winter Apparel,16.0,9427,263956.0,65.5

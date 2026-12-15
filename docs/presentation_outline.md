@@ -19,11 +19,11 @@
 - Fixed seed (`RANDOM_SEED = 42`), store-size multipliers (`0.75–1.40`), regional climate effects, and seasonal curves.
 
 ### Slide 4: SQL Business Analysis (`analysis.sql`)
-- 8 queries using `JOIN`, `GROUP BY`, `HAVING`, `ORDER BY`, `SUM`, `AVG`, `MIN`, `MAX`, `COUNT`.
+- 6 queries using `JOIN`, `GROUP BY`, `HAVING`, `ORDER BY`, `LIMIT`, `SUM`, `AVG`, `MIN`, `MAX`, `COUNT`.
 - Key insight: `Winter Parka Jacket` is #1 in revenue (`$1,373,040.00`, `11,442` units); monthly chain demand spans `190` to `837` units (avg `476.80`).
 
 ### Slide 5: OLAP Multidimensional Analysis (`olap.py`)
-- **Slice** (`year = 2024`), **Dice** (`North/East` × `Q1/Q4`), **Roll-up** (`Month → Quarter → Year`), **Drill-down** (`2025 → Q4 → Dec → Store`), **Pivot** (`Product × Quarter`).
+- **Slice** (`year = 2024`), **Dice** (`North/East` × `Q1/Q4`), **Roll-up** (`Month → Quarter → Year`), **Pivot** (`Product × Quarter`).
 - Pivot immediately reveals opposing seasonalities: Winter Parka peaks in Q1/Q4 (`4,084` / `4,052`), while Cooling Fan peaks in Q2/Q3 (`2,545` / `3,018`).
 
 ### Slide 6: Decision Model Formulation (`decision.py`)
@@ -61,8 +61,8 @@
    ```
    Run the menu options in this order:
    - **Option `1` (Data Summary)**: Show 24-month coverage, `$4,749,819.00` total revenue, and star-schema row counts.
-   - **Option `2` (SQL Analysis)**: Scroll briefly to Q1 (product totals), Q6 (focus product min/avg/max), and Q7 (24-month demand history).
-   - **Option `3` (OLAP Operations)**: Highlight Drill-down (Step D: December 2025 by store) and the Product × Quarter Pivot table.
+   - **Option `2` (SQL Analysis)**: Scroll briefly to `Q1` (product totals), `Q5` (focus product min/avg/max), and `Q6` (24-month demand history).
+   - **Option `3` (OLAP Operations)**: Highlight Roll-up (`Month -> Quarter -> Year`) and the `Product × Quarter` Pivot table.
    - **Option `4` (Payoff Matrix)**: Explain the 3×3 payoff table and walk through the worked cell calculation (`Q=490, D=210 -> -$3,500.00`).
    - **Option `5` (Decision Criteria)**: Show intermediate steps (row mins, row maxs, full regret matrix with `0.00` diagonal, EMV weighted sum) and the comparison table.
    - **Option `6` (Final Recommendation)**: Present the `490`-unit recommendation and critical ratio (`50.00%`).
